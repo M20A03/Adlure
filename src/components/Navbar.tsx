@@ -16,14 +16,36 @@ const NAV_LINKS = [
   { label: "Industries", href: "#industries" },
 ];
 
+const SECTION_IDS = ["why", "process", "services", "concepts", "industries", "contact"];
+
 export function Navbar({ onOpenBooking }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    const updateNav = () => {
+      setScrolled(window.scrollY > 20);
+
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+        setActiveSection("contact");
+        return;
+      }
+
+      let current: string | null = null;
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= 180) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+
+    updateNav();
+    window.addEventListener("scroll", updateNav, { passive: true });
+    return () => window.removeEventListener("scroll", updateNav);
   }, []);
 
   return (
@@ -48,23 +70,48 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
           </a>
 
           <nav className="hidden md:flex items-center gap-7 text-sm text-[#4B5563]">
-            {NAV_LINKS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="transition-colors hover:text-[#111827]"
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_LINKS.map((item) => {
+              const isActive = activeSection === item.href.slice(1);
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className={`relative py-1 transition-colors ${
+                    isActive
+                      ? "font-semibold text-[#1B7A4E]"
+                      : "hover:text-[#111827]"
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-underline"
+                      transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                      className="absolute -bottom-0.5 inset-x-0 h-[2px] rounded-full bg-[#1B7A4E]"
+                    />
+                  )}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="hidden md:flex items-center gap-5">
             <a
               href="#contact"
-              className="text-sm font-medium text-[#4B5563] hover:text-[#111827] transition-colors"
+              className={`relative py-1 text-sm font-medium transition-colors ${
+                activeSection === "contact"
+                  ? "font-semibold text-[#1B7A4E]"
+                  : "text-[#4B5563] hover:text-[#111827]"
+              }`}
             >
               Contact
+              {activeSection === "contact" && (
+                <motion.span
+                  layoutId="nav-active-underline"
+                  transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                  className="absolute -bottom-0.5 inset-x-0 h-[2px] rounded-full bg-[#1B7A4E]"
+                />
+              )}
             </a>
             <button
               type="button"
@@ -96,21 +143,28 @@ export function Navbar({ onOpenBooking }: NavbarProps) {
             className="fixed inset-0 z-30 bg-[#FAFAFA] pt-24 px-6 pb-8 flex flex-col justify-between md:hidden"
           >
             <div className="flex flex-col gap-4">
-              {NAV_LINKS.map((item, idx) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="font-serif text-3xl text-[#111827] border-b border-black/10 pb-3 flex items-center justify-between"
-                >
-                  <span>{item.label}</span>
-                  <span className="font-mono text-xs text-[#1B7A4E]">0{idx + 1}</span>
-                </a>
-              ))}
+              {NAV_LINKS.map((item, idx) => {
+                const isActive = activeSection === item.href.slice(1);
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`font-serif text-3xl border-b border-black/10 pb-3 flex items-center justify-between transition-colors ${
+                      isActive ? "text-[#1B7A4E]" : "text-[#111827]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    <span className="font-mono text-xs text-[#1B7A4E]">0{idx + 1}</span>
+                  </a>
+                );
+              })}
               <a
                 href="#contact"
                 onClick={() => setMobileOpen(false)}
-                className="font-serif text-3xl text-[#111827] border-b border-black/10 pb-3 flex items-center justify-between"
+                className={`font-serif text-3xl border-b border-black/10 pb-3 flex items-center justify-between transition-colors ${
+                  activeSection === "contact" ? "text-[#1B7A4E]" : "text-[#111827]"
+                }`}
               >
                 <span>Contact</span>
                 <span className="font-mono text-xs text-[#1B7A4E]">06</span>
