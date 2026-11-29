@@ -37,7 +37,7 @@ export default function RootLayout({
       lang="en"
       className={`${instrumentSerif.variable} ${jakarta.variable} ${jetbrainsMono.variable} antialiased`}
     >
-      <body className="min-h-screen bg-[#FAFAFA] text-[#111827] font-sans selection:bg-[#1B7A4E]/15 selection:text-[#111827] overflow-x-hidden">
+      <body className="min-h-screen bg-[#FAFAFA] text-[#111827] font-sans selection:bg-[#1B7A4E]/15 selection:text-[#111827] overflow-x-clip">
         {children}
       </body>
     </html>
