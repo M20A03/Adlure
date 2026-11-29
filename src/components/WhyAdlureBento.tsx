@@ -58,34 +58,34 @@ export function WhyAdlureBento({ onOpenBooking }: WhyAdlureBentoProps) {
     offset: ["start start", "end end"],
   });
 
-  // Center hero text fades out and scales down as cards converge
-  const textScale = useTransform(scrollYProgress, [0, 0.55], [1, 0.85]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+  // Reversed: Bento cards start assembled, then part outward on scroll to reveal "Book Strategy Call"
+  const textScale = useTransform(scrollYProgress, [0.35, 0.82], [0.85, 1]);
+  const textOpacity = useTransform(scrollYProgress, [0.35, 0.82], [0, 1]);
 
-  // Card 1 (Top-Left, 70%): starts top-left & slightly shrunk
-  const c1X = useTransform(scrollYProgress, [0, 0.82], ["-12%", "0%"]);
-  const c1Y = useTransform(scrollYProgress, [0, 0.82], ["-18%", "0%"]);
-  const c1Scale = useTransform(scrollYProgress, [0, 0.82], [0.58, 1]);
+  // Card 1 (Top-Left, 70%): starts assembled at 0%, parts outward top-left
+  const c1X = useTransform(scrollYProgress, [0, 0.82], ["0%", "-12%"]);
+  const c1Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "-18%"]);
+  const c1Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.58]);
 
-  // Card 2 (Top-Right, 30%): starts top-right
-  const c2X = useTransform(scrollYProgress, [0, 0.82], ["18%", "0%"]);
-  const c2Y = useTransform(scrollYProgress, [0, 0.82], ["-16%", "0%"]);
-  const c2Scale = useTransform(scrollYProgress, [0, 0.82], [0.68, 1]);
+  // Card 2 (Top-Right, 30%): starts assembled at 0%, parts outward top-right
+  const c2X = useTransform(scrollYProgress, [0, 0.82], ["0%", "18%"]);
+  const c2Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "-16%"]);
+  const c2Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.68]);
 
-  // Card 3 (Bottom-Left, 30%): starts bottom-left
-  const c3X = useTransform(scrollYProgress, [0, 0.82], ["-20%", "0%"]);
-  const c3Y = useTransform(scrollYProgress, [0, 0.82], ["18%", "0%"]);
-  const c3Scale = useTransform(scrollYProgress, [0, 0.82], [0.66, 1]);
+  // Card 3 (Bottom-Left, 30%): starts assembled at 0%, parts outward bottom-left
+  const c3X = useTransform(scrollYProgress, [0, 0.82], ["0%", "-20%"]);
+  const c3Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "18%"]);
+  const c3Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.66]);
 
-  // Card 4 (Bottom-Center, 40%): starts directly below CTA buttons
+  // Card 4 (Bottom-Center, 40%): starts assembled at 0%, parts downward below CTA buttons
   const c4X = useTransform(scrollYProgress, [0, 0.82], ["0%", "0%"]);
-  const c4Y = useTransform(scrollYProgress, [0, 0.82], ["34%", "0%"]);
-  const c4Scale = useTransform(scrollYProgress, [0, 0.82], [0.56, 1]);
+  const c4Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "34%"]);
+  const c4Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.56]);
 
-  // Card 5 (Bottom-Right, 30%): starts bottom-right
-  const c5X = useTransform(scrollYProgress, [0, 0.82], ["20%", "0%"]);
-  const c5Y = useTransform(scrollYProgress, [0, 0.82], ["20%", "0%"]);
-  const c5Scale = useTransform(scrollYProgress, [0, 0.82], [0.65, 1]);
+  // Card 5 (Bottom-Right, 30%): starts assembled at 0%, parts outward bottom-right
+  const c5X = useTransform(scrollYProgress, [0, 0.82], ["0%", "20%"]);
+  const c5Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "20%"]);
+  const c5Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.65]);
 
   const cardMotion = [
     { x: c1X, y: c1Y, scale: c1Scale },
@@ -95,7 +95,7 @@ export function WhyAdlureBento({ onOpenBooking }: WhyAdlureBentoProps) {
     { x: c5X, y: c5Y, scale: c5Scale },
   ];
 
-  const captionOpacity = useTransform(scrollYProgress, [0.55, 0.85], [0, 1]);
+  const captionOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
 
   return (
     <section id="why" className="bg-[#FAFAFA] text-[#111827] border-t border-black/10">
