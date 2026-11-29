@@ -324,14 +324,14 @@ export function LondonFootpathScene() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -4, scale: 0.96 }}
                       transition={{ duration: 0.25 }}
-                      className="relative rounded-2xl border border-black/15 bg-white px-3 py-1.5 shadow-md flex items-center gap-1.5 whitespace-nowrap"
+                      className="relative rounded-2xl border border-black/15 bg-white px-2.5 py-1 sm:px-3 sm:py-1.5 shadow-md flex items-center gap-1.5 max-w-[82vw] sm:max-w-none sm:whitespace-nowrap"
                     >
                       <span
-                        className={`shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold ${char.badgeClass}`}
+                        className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] sm:text-[10px] font-semibold ${char.badgeClass}`}
                       >
                         {char.tag}
                       </span>
-                      <span className="text-[11px] font-medium text-[#111827]">
+                      <span className="text-[10px] sm:text-[11px] font-medium text-[#111827] truncate">
                         &ldquo;{quote}&rdquo;
                       </span>
                       <span

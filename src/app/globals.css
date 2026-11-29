@@ -15,12 +15,44 @@
   html {
     background-color: #fafafa;
     color: #111827;
+    overflow-x: clip;
   }
 
   body {
     background-color: #fafafa;
     color: #111827;
+    overflow-x: clip;
   }
+}
+
+/* Clockwise radial iris-open reveal */
+@property --cw-sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 360deg;
+}
+
+@keyframes clockwise-open {
+  0% {
+    --cw-sweep: 0deg;
+  }
+  100% {
+    --cw-sweep: 360deg;
+  }
+}
+
+.animate-clockwise-open {
+  -webkit-mask-image: conic-gradient(
+    from 0deg,
+    #000 var(--cw-sweep),
+    transparent calc(var(--cw-sweep) + 20deg)
+  );
+  mask-image: conic-gradient(
+    from 0deg,
+    #000 var(--cw-sweep),
+    transparent calc(var(--cw-sweep) + 20deg)
+  );
+  animation: clockwise-open 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Marquee animations */
@@ -46,5 +78,10 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left {
     animation: none;
+  }
+  .animate-clockwise-open {
+    animation: none;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
