@@ -165,26 +165,96 @@ export function WhyAdlureBento({ onOpenBooking }: WhyAdlureBentoProps) {
         </div>
       </div>
 
-      {/* Mobile: Clean responsive Bento stack (no off-screen overflow) */}
-      <div className="md:hidden py-14 px-5 space-y-6">
-        <div className="text-center space-y-3">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#1B7A4E]">
+      {/* Mobile: Scroll-driven parting Bento revealing Book Strategy Call */}
+      <MobileWhyAdlureBento onOpenBooking={onOpenBooking} />
+    </section>
+  );
+}
+
+function MobileWhyAdlureBento({ onOpenBooking }: WhyAdlureBentoProps) {
+  const mobileRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: mobileRef,
+    offset: ["start start", "end end"],
+  });
+
+  const textScale = useTransform(scrollYProgress, [0.32, 0.82], [0.88, 1]);
+  const textOpacity = useTransform(scrollYProgress, [0.32, 0.82], [0, 1]);
+  const captionOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
+
+  const m1X = useTransform(scrollYProgress, [0, 0.82], ["0%", "0%"]);
+  const m1Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "-46%"]);
+  const m1Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.56]);
+
+  const m2X = useTransform(scrollYProgress, [0, 0.82], ["0%", "-26%"]);
+  const m2Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "-28%"]);
+  const m2Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.52]);
+
+  const m3X = useTransform(scrollYProgress, [0, 0.82], ["0%", "26%"]);
+  const m3Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "-28%"]);
+  const m3Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.52]);
+
+  const m4X = useTransform(scrollYProgress, [0, 0.82], ["0%", "-20%"]);
+  const m4Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "44%"]);
+  const m4Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.54]);
+
+  const m5X = useTransform(scrollYProgress, [0, 0.82], ["0%", "20%"]);
+  const m5Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "44%"]);
+  const m5Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.54]);
+
+  const mobileMotion = [
+    { x: m1X, y: m1Y, scale: m1Scale, span: "col-span-2" },
+    { x: m2X, y: m2Y, scale: m2Scale, span: "col-span-1" },
+    { x: m3X, y: m3Y, scale: m3Scale, span: "col-span-1" },
+    { x: m4X, y: m4Y, scale: m4Scale, span: "col-span-1" },
+    { x: m5X, y: m5Y, scale: m5Scale, span: "col-span-1" },
+  ];
+
+  return (
+    <div ref={mobileRef} className="md:hidden relative h-[185vh]">
+      <div className="sticky top-0 h-screen overflow-hidden flex items-center justify-center px-4 py-6">
+        <motion.div
+          style={{ scale: textScale, opacity: textOpacity }}
+          className="relative z-10 max-w-sm text-center px-3 pointer-events-auto"
+        >
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#1B7A4E] mb-2">
             Why Adlure
           </p>
-          <h2 className="font-serif text-3xl font-normal tracking-tight text-[#111827]">
+          <h2 className="font-serif text-3xl font-normal tracking-tight leading-[1.08] text-[#111827]">
             Unrivaled expertise for{" "}
             <span className="italic text-[#1B7A4E]">ambitious UK growth.</span>
           </h2>
-          <p className="text-sm text-[#4B5563]">
+          <p className="mt-2.5 text-xs text-[#4B5563] leading-relaxed">
             Five core pillars built for UK market entry, luxury positioning, and scale.
           </p>
-        </div>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              onClick={onOpenBooking}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#1B7A4E] px-4 py-2 text-xs font-medium text-white hover:bg-[#15633E] transition-colors cursor-pointer"
+            >
+              Book Strategy Call
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+            <a
+              href="#services"
+              className="rounded-full border border-black/15 bg-white px-4 py-2 text-xs font-medium text-[#111827]"
+            >
+              Explore Services
+            </a>
+          </div>
+        </motion.div>
 
-        <div className="grid grid-cols-1 gap-3">
-          {BENTO_CARDS.map((card) => (
-            <div
+        <div className="pointer-events-none absolute inset-x-4 top-20 bottom-8 grid grid-cols-2 grid-rows-3 gap-2.5">
+          {BENTO_CARDS.map((card, idx) => (
+            <motion.div
               key={card.id}
-              className="relative h-48 rounded-xl overflow-hidden shadow-md bg-[#141413]"
+              style={{
+                x: mobileMotion[idx].x,
+                y: mobileMotion[idx].y,
+                scale: mobileMotion[idx].scale,
+              }}
+              className={`${mobileMotion[idx].span} relative rounded-xl overflow-hidden shadow-md bg-[#141413] will-change-transform`}
             >
               <img
                 src={card.image}
@@ -192,14 +262,17 @@ export function WhyAdlureBento({ onOpenBooking }: WhyAdlureBentoProps) {
                 className="h-full w-full object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-              <div className="absolute bottom-3.5 left-4 right-4 text-white">
-                <p className="font-serif text-xl">{card.title}</p>
-                <p className="text-xs text-white/80">{card.subtitle}</p>
-              </div>
-            </div>
+              <motion.div
+                style={{ opacity: captionOpacity }}
+                className="absolute bottom-2.5 left-3 right-3 text-white"
+              >
+                <p className="font-serif text-base leading-tight">{card.title}</p>
+                <p className="text-[10px] text-white/80 line-clamp-1">{card.subtitle}</p>
+              </motion.div>
+            </motion.div>
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
