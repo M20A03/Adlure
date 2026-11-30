@@ -178,28 +178,28 @@ function MobileWhyAdlureBento({ onOpenBooking }: WhyAdlureBentoProps) {
     offset: ["start start", "end end"],
   });
 
-  const textScale = useTransform(scrollYProgress, [0.32, 0.82], [0.88, 1]);
-  const textOpacity = useTransform(scrollYProgress, [0.32, 0.82], [0, 1]);
-  const captionOpacity = useTransform(scrollYProgress, [0, 0.45], [1, 0]);
+  const textScale = useTransform(scrollYProgress, [0.38, 0.82], [0.88, 1]);
+  const textOpacity = useTransform(scrollYProgress, [0.38, 0.82], [0, 1]);
+  const captionOpacity = useTransform(scrollYProgress, [0, 0.42], [1, 0]);
 
-  const m1X = useTransform(scrollYProgress, [0, 0.82], ["0%", "0%"]);
-  const m1Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "-46%"]);
+  const m1X = useTransform(scrollYProgress, [0, 0.82], ["0vw", "0vw"]);
+  const m1Y = useTransform(scrollYProgress, [0, 0.82], ["0vh", "-26vh"]);
   const m1Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.56]);
 
-  const m2X = useTransform(scrollYProgress, [0, 0.82], ["0%", "-26%"]);
-  const m2Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "-28%"]);
+  const m2X = useTransform(scrollYProgress, [0, 0.82], ["0vw", "-12vw"]);
+  const m2Y = useTransform(scrollYProgress, [0, 0.82], ["0vh", "-26vh"]);
   const m2Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.52]);
 
-  const m3X = useTransform(scrollYProgress, [0, 0.82], ["0%", "26%"]);
-  const m3Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "-28%"]);
+  const m3X = useTransform(scrollYProgress, [0, 0.82], ["0vw", "12vw"]);
+  const m3Y = useTransform(scrollYProgress, [0, 0.82], ["0vh", "-26vh"]);
   const m3Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.52]);
 
-  const m4X = useTransform(scrollYProgress, [0, 0.82], ["0%", "-20%"]);
-  const m4Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "44%"]);
+  const m4X = useTransform(scrollYProgress, [0, 0.82], ["0vw", "-10vw"]);
+  const m4Y = useTransform(scrollYProgress, [0, 0.82], ["0vh", "24vh"]);
   const m4Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.54]);
 
-  const m5X = useTransform(scrollYProgress, [0, 0.82], ["0%", "20%"]);
-  const m5Y = useTransform(scrollYProgress, [0, 0.82], ["0%", "44%"]);
+  const m5X = useTransform(scrollYProgress, [0, 0.82], ["0vw", "10vw"]);
+  const m5Y = useTransform(scrollYProgress, [0, 0.82], ["0vh", "24vh"]);
   const m5Scale = useTransform(scrollYProgress, [0, 0.82], [1, 0.54]);
 
   const mobileMotion = [
@@ -215,7 +215,7 @@ function MobileWhyAdlureBento({ onOpenBooking }: WhyAdlureBentoProps) {
       <div className="sticky top-0 h-screen overflow-hidden flex items-center justify-center px-4 py-6">
         <motion.div
           style={{ scale: textScale, opacity: textOpacity }}
-          className="relative z-10 max-w-sm text-center px-3 pointer-events-auto"
+          className="relative z-20 max-w-sm text-center px-3 pointer-events-auto"
         >
           <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#1B7A4E] mb-2">
             Why Adlure
@@ -245,7 +245,7 @@ function MobileWhyAdlureBento({ onOpenBooking }: WhyAdlureBentoProps) {
           </div>
         </motion.div>
 
-        <div className="pointer-events-none absolute inset-x-4 top-20 bottom-8 grid grid-cols-2 grid-rows-3 gap-2.5">
+        <div className="pointer-events-none absolute z-0 inset-x-4 top-20 bottom-8 grid grid-cols-2 grid-rows-3 gap-2.5">
           {BENTO_CARDS.map((card, idx) => (
             <motion.div
               key={card.id}
