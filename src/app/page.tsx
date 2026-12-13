@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, MotionConfig, motion, useScroll, useSpring } from "framer-motion";
 import { ArrowUpRight, Check, ChevronDown, Mail, Phone } from "lucide-react";
 import { EditorialHero } from "@/components/EditorialHero";
 import { WhyAdlureBento } from "@/components/WhyAdlureBento";
@@ -34,7 +34,9 @@ export default function HomePage() {
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-[#FAFAFA] text-[#111827]">
+      <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-white focus:p-3 focus:rounded-md">Skip to main content</a>
       <motion.div
         style={{ scaleX }}
         aria-hidden="true"
@@ -42,7 +44,7 @@ export default function HomePage() {
       />
       <Navbar onOpenBooking={() => openBooking()} />
 
-      <main className="pb-20 md:pb-0">
+      <main id="main-content" tabIndex={-1} className="pb-20 md:pb-0">
         {/* 1. SPLIT EDITORIAL HERO (Tight, responsive, zero dead gaps) */}
         <EditorialHero onOpenBooking={() => openBooking()} />
 
@@ -154,6 +156,7 @@ export default function HomePage() {
                   >
                     <button
                       type="button"
+                      aria-expanded={isOpen}
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
                       className="w-full flex items-center justify-between gap-4 p-5 text-left cursor-pointer"
                     >
@@ -352,7 +355,7 @@ export default function HomePage() {
       </footer>
 
       {/* MOBILE STICKY BOTTOM CTA BAR */}
-      <div className="fixed bottom-3 inset-x-3 z-30 md:hidden">
+      <div className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] inset-x-3 z-30 md:hidden">
         <div className="flex items-center gap-2 rounded-full border border-black/15 bg-[#F7F5F0]/95 backdrop-blur-lg p-1.5 shadow-xl">
           <a
             href="tel:+447355654712"
@@ -377,5 +380,6 @@ export default function HomePage() {
         initialSector={presetSector}
       />
     </div>
+    </MotionConfig>
   );
 }
