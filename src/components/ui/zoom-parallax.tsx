@@ -1,6 +1,6 @@
 "use client";
 
-import { useScroll, useTransform, motion } from "framer-motion";
+import { useScroll, useTransform, motion, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 
 interface Image {
@@ -15,6 +15,7 @@ interface ZoomParallaxProps {
 
 export function ZoomParallax({ images }: ZoomParallaxProps) {
   const container = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: container,
     offset: ["start start", "end end"],
@@ -29,7 +30,11 @@ export function ZoomParallax({ images }: ZoomParallaxProps) {
   const scales = [scale4, scale5, scale6, scale5, scale6, scale8, scale9];
 
   return (
-    <div ref={container} className="relative h-[180vh]">
+    <>
+    <div className={reduced ? "grid grid-cols-2 gap-3 px-5 py-8" : "grid grid-cols-2 gap-3 px-5 py-8 md:hidden"}>
+      {images.slice(0,7).map(({src,alt}) => <img key={src} src={src} alt={alt || ""} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover rounded-sm"/>)}
+    </div>
+    <div ref={container} className={reduced ? "hidden" : "hidden md:block relative h-[180vh]"}>
       <div className="sticky top-0 h-screen overflow-hidden">
         {images.slice(0, 7).map(({ src, alt }, index) => {
           const scale = scales[index % scales.length];
@@ -68,6 +73,7 @@ export function ZoomParallax({ images }: ZoomParallaxProps) {
                 <img
                   src={src || "/images/hero-london.jpg"}
                   alt={alt || `Parallax image ${index + 1}`}
+                  loading="lazy" decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -76,5 +82,6 @@ export function ZoomParallax({ images }: ZoomParallaxProps) {
         })}
       </div>
     </div>
+    </>
   );
 }
