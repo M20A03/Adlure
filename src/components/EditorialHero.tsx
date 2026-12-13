@@ -23,7 +23,7 @@ const TYPEWRITER_PHRASES = [
  */
 export function EditorialHero({ onOpenBooking }: EditorialHeroProps) {
   const [phraseIdx, setPhraseIdx] = useState(0);
-  const [typedLen, setTypedLen] = useState(14);
+  const [typedLen, setTypedLen] = useState(TYPEWRITER_PHRASES[0].length);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia(
@@ -45,15 +45,15 @@ export function EditorialHero({ onOpenBooking }: EditorialHeroProps) {
   }, [typedLen, phraseIdx]);
 
   return (
-    <section className="relative pt-24 sm:pt-28 pb-0 bg-[#FAFAFA] text-[#111827] overflow-hidden border-b border-black/10">
+    <section className="relative pt-28 sm:pt-36 pb-0 bg-[#F7F5F0] text-[#111827] overflow-hidden border-b border-black/10">
       <WorldEnvironmentBg />
-      <div className="relative z-10 mx-auto max-w-5xl px-5 sm:px-8 text-center">
+      <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-10 text-center">
         {/* Top Pill Badge */}
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: "easeOut" }}
-          className="inline-flex items-center gap-2 rounded-full border border-black/10 bg-white px-3.5 py-1.5 text-xs font-medium text-[#111827] shadow-2xs mb-5"
+          className="inline-flex items-center gap-3 border-b border-black/20 pb-2 text-[11px] uppercase tracking-[0.18em] font-medium text-[#111827] mb-8"
         >
           <span className="h-2 w-2 rounded-full bg-[#1B7A4E]" />
           <span>UK Growth &amp; Market Expansion</span>
@@ -64,7 +64,7 @@ export function EditorialHero({ onOpenBooking }: EditorialHeroProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.05, ease: "easeOut" }}
-          className="font-serif text-5xl sm:text-6xl lg:text-[5rem] font-normal tracking-tight leading-[1.03] text-[#111827]"
+          className="font-serif text-[clamp(3.1rem,8vw,7.8rem)] font-normal tracking-[-0.055em] leading-[0.98] text-[#141413]"
         >
           Modern brands that{" "}
           <span className="italic text-[#1B7A4E]">scale in the UK.</span>
@@ -75,7 +75,7 @@ export function EditorialHero({ onOpenBooking }: EditorialHeroProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.1, ease: "easeOut" }}
-          className="mt-4 mx-auto max-w-2xl text-sm sm:text-base text-[#4B5563] leading-relaxed"
+          className="mt-7 mx-auto max-w-xl text-base sm:text-lg text-[#55534C] leading-relaxed"
         >
           Adlure positions ambitious local businesses and international brands for the UK
           market, combining luxury identity, motion-led websites, and real-world brand
@@ -87,12 +87,12 @@ export function EditorialHero({ onOpenBooking }: EditorialHeroProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.15, ease: "easeOut" }}
-          className="mt-7 flex flex-wrap items-center justify-center gap-3"
+          className="mt-9 flex flex-wrap items-center justify-center gap-3"
         >
           <button
             type="button"
             onClick={onOpenBooking}
-            className="inline-flex items-center gap-2 rounded-full bg-[#1B7A4E] px-6 py-3 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#15633E] active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-sm bg-[#1B7A4E] px-7 py-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-[#15633E] active:scale-[0.98] cursor-pointer"
           >
             Book Strategy Call
             <ArrowRight className="h-4 w-4" />
@@ -100,7 +100,7 @@ export function EditorialHero({ onOpenBooking }: EditorialHeroProps) {
 
           <a
             href="#process"
-            className="inline-flex items-center gap-2 rounded-full border border-black/15 bg-white px-6 py-3 text-sm font-medium text-[#111827] transition-colors hover:border-black/30 hover:bg-[#F3F4F6]"
+            className="inline-flex items-center gap-2 rounded-sm border border-black/20 bg-transparent px-7 py-4 text-sm font-medium text-[#111827] transition-colors hover:border-black/30 hover:bg-[#F3F4F6]"
           >
             <Play className="h-3.5 w-3.5 text-[#1B7A4E]" />
             See how it works
@@ -112,7 +112,7 @@ export function EditorialHero({ onOpenBooking }: EditorialHeroProps) {
       <div className="relative z-10 mx-auto max-w-7xl mt-8 sm:mt-10">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-4 -translate-x-1/2 h-36 w-72 rounded-full bg-[#1B7A4E]/15 blur-2xl"
+          className="hidden"
         />
 
         <div className="relative z-20 flex justify-center">
